@@ -1,0 +1,42 @@
+{
+  "appId": "com.itguide.desktop",
+  "productName": "ITGuide",
+  "copyright": "ITGuide",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "electron/**/*",
+    "dist/**/*",
+    "package.json"
+  ],
+  "win": {
+    "icon": "public/icons/icon-512.png",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ],
+    "artifactName": "ITGuide-Setup-${version}.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "ITGuide"
+  },
+  "mac": {
+    "icon": "public/icons/icon-512.png",
+    "category": "public.app-category.education",
+    "target": ["dmg"],
+    "artifactName": "ITGuide-${version}-${arch}.${ext}"
+  },
+  "linux": {
+    "icon": "public/icons/icon-512.png",
+    "category": "Education",
+    "target": ["AppImage", "deb"],
+    "artifactName": "ITGuide-${version}-${arch}.${ext}"
+  }
+}

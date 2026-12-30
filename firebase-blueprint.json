@@ -1,0 +1,72 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private learner profile and synced SeniorForge progress belonging strictly to the authenticated owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the account owner."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Learner display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Verified account email address (PII, owner-only)."
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional provider avatar URL."
+        },
+        "studyPath": {
+          "type": "string",
+          "enum": ["backend", "frontend", "fullstack", "cpp"],
+          "description": "Primary chosen learning track."
+        },
+        "points": {
+          "type": "number",
+          "description": "Total SeniorForge experience points."
+        },
+        "streakDays": {
+          "type": "number",
+          "description": "Current daily coding streak count."
+        },
+        "unlockedLevel": {
+          "type": "number",
+          "description": "Highest unlocked roadmap gate level (1..5)."
+        },
+        "backgroundId": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Selected background theme identifier."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["ownerId", "displayName", "points", "streakDays", "unlockedLevel", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Owner-private profile and compact progress summary."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "SeniorForge",
+  "description": "Forge your path to senior developer through daily discipline, structured courses, quizzes, timed coding exams, and real-world projects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
